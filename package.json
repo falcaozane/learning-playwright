@@ -1,19 +1,23 @@
 {
-  "name": "playwright",
+  "name": "learning-playwright",
   "version": "1.0.0",
-  "description": "",
+  "description": "me learning playwright for capg 😒😭",
   "main": "index.js",
   "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/falcaozane/learning-playwright.git"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
-  "devDependencies": {
-    "@playwright/test": "^1.57.0",
-    "@types/node": "^25.0.2"
+  "bugs": {
+    "url": "https://github.com/falcaozane/learning-playwright/issues"
   },
-  "dependencies": {
-    "exceljs": "^4.4.0",
-    "xlsx": "^0.18.5"
+  "homepage": "https://github.com/falcaozane/learning-playwright#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12"
   }
 }
