@@ -22,7 +22,7 @@ test.describe('Conduit API testing', () => {
     authToken = loginBody.user.token;
   });
 
-  test('Create new article', async ({ request }) => {
+  test('Create new Article', async ({ request }) => {
     const newArticle = {
       article: {
         title: `New Article from Playwright API Test ${Date.now()}`,
@@ -49,7 +49,39 @@ test.describe('Conduit API testing', () => {
     expect(createdSlug).toBeTruthy();
   });
 
-  test('Delete article', async ({ request }) => {
+  test('Update Article', async ({ request }) => {
+    const updatedArticle = {
+      article: {
+        title: `New updated Article from Playwright API Test ${Date.now()}`,
+        description: 'New updated Article Description',
+        body: 'New updated Article Body',
+        tagList: ['new', 'article'],
+      },
+    }
+
+    const updateArticleResponse = await request.put(
+      `${API_BASE}/articles/${createdSlug}`,
+      {
+        data: updatedArticle,
+        headers: {
+          Authorization: `Token ${authToken}`,
+        },
+      }
+    );
+
+    const body = await updateArticleResponse.json();
+
+    // Update the slug so Delete article targets the renamed article
+    createdSlug = body.article.slug;
+
+    expect(body.article.title).toBe(updatedArticle.article.title);
+    expect(body.article.description).toBe(updatedArticle.article.description);
+    expect(body.article.body).toBe(updatedArticle.article.body);
+    expect(body.article.tagList).toEqual(updatedArticle.article.tagList);
+
+  });
+
+  test('Delete Article', async ({ request }) => {
     expect(createdSlug).toBeTruthy();
 
     const deleteArticleResponse = await request.delete(
@@ -63,8 +95,10 @@ test.describe('Conduit API testing', () => {
 
     expect(deleteArticleResponse.status()).toBe(204);
   });
+
   
-  test('get tags', async ({ request }) => {
+  
+  test('Get Tags', async ({ request }) => {
     const url = "https://conduit-api.bondaracademy.com/api/tags"
 
     let tagsResponse = await request.get(url)
@@ -85,7 +119,7 @@ test.describe('Conduit API testing', () => {
 
   })
 
-  test('get articles', async ({ request }) => {
+  test('Get Articles', async ({ request }) => {
 
     const url = "https://conduit-api.bondaracademy.com/api/articles?limit=10&offset=0"
 
