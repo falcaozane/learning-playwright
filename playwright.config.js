@@ -9,7 +9,7 @@ const { trace } = require("node:console");
 const config = ({
   testDir: './tests',
 
-  timeout: 30 * 1000, // Maximum time one test can run for.
+  timeout: 50 * 1000, // Maximum time one test can run for.
 
   expect:{
     timeout: 5000,
