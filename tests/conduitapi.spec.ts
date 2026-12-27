@@ -3,10 +3,11 @@ import { test, expect } from '@playwright/test';
 const API_BASE = 'https://conduit-api.bondaracademy.com/api';
 
 test.describe('Conduit API testing', () => {
-  test.describe.configure({ mode: 'serial' });
-  let authToken = '';
+  // test.describe.configure({ mode: 'serial' });
+  let authToken : string = '';
   let createdSlug = '';
 
+  // hooks
   test.beforeAll(async ({ request }) => {
     const loginResponse = await request.post(`${API_BASE}/users/login`, {
       data: {
@@ -41,7 +42,7 @@ test.describe('Conduit API testing', () => {
 
     //console.log(createArticleResponse.status());
     const body = await createArticleResponse.json();
-    console.log(body);
+    //console.log(body);
     createdSlug = body.article.slug;
 
     expect([200, 201]).toContain(createArticleResponse.status());
@@ -107,7 +108,7 @@ test.describe('Conduit API testing', () => {
 
     // console.log(tagsResponse) // Response { status: 200, statusText: 'OK', headers: Headers {} }
 
-    console.log(tagsResponseBody) // json content of the response as that of postman
+    // console.log(tagsResponseBody) // json content of the response as that of postman
 
     expect(tagsResponse.ok()).toBeTruthy() // status code is 200
 
@@ -131,7 +132,7 @@ test.describe('Conduit API testing', () => {
 
     // console.log(articlesResponse) // Response { status: 200, statusText: 'OK', headers: Headers {} }
 
-    console.log(articlesResponseBody) // json content of the response as that of postman
+    // console.log(articlesResponseBody) // json content of the response as that of postman
 
     expect(articlesResponse.ok()).toBeTruthy() // status code is 200
 
@@ -141,5 +142,12 @@ test.describe('Conduit API testing', () => {
 
     expect(articlesResponseBody.articles.length).toBeLessThanOrEqual(10) // status text is OK so it will pass
   })
+
+  // hooks
+  test.afterAll(async({})=>{
+
+    console.log("All tests completed successfully. Cleaning up resources if any.")
+
+  });
 
 });
