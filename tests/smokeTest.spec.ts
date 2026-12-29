@@ -1,19 +1,35 @@
 import {test} from '../utils/fixtures';
+import { expect } from "@playwright/test"
 
-test('first test', async ({ api }) => {
-    api
-    // .url('https://conduit-api.bondaracademy.com/api')
+test('Get Articles', async ({ api }) => {
+    
+    const response = await api
     .path('/articles')
     .params({
         limit: 10,
         offset: 0
     })
-    .headers({
-        Authorization: '',
-    })
-    .body({
+    .getRequest(200)
 
-    })
+    console.log(response)
+
+    expect(response.articles.length).toBeLessThanOrEqual(10)
+    expect(response.articlesCount).toEqual(10)
     
+})
 
+test('Get Tags', async ({ api }) => {
+    
+    const response = await api
+    .path('/tags')
+    .getRequest(200)
+
+
+    console.log(response)
+
+    expect(response.tags[0]).toEqual('Test')
+
+
+    expect(response.tags.length).toBeLessThanOrEqual(10) // status text is OK so it will pass
+    
 })

@@ -1,5 +1,5 @@
 import { APIRequestContext } from "@playwright/test"
-import { test } from "@playwright/test"
+import { expect } from "@playwright/test"
 
 
 export class RequestHandler {
@@ -10,7 +10,7 @@ export class RequestHandler {
     private defaultBaseUrl: string
     private apiPath: string = ''
     private queryParams: object = {}
-    private apiHeaders: object = {}
+    private apiHeaders: Record<string, string> = {}
     private apiBody: object = {}
     // private defaultAuthToken: string
     // private clearAuthFlag: boolean | undefined
@@ -37,7 +37,7 @@ export class RequestHandler {
         return this
     }
 
-    headers(headers: object){
+    headers(headers: Record<string, string>){
         this.apiHeaders = headers
         return this
     }
@@ -62,5 +62,17 @@ export class RequestHandler {
         }
 
         return url.toString()
+    }
+
+    async getRequest(statusCode: number){
+
+        const url = this.getUrl()
+        const response = await this.request.get(url, {
+            headers: this.apiHeaders
+        })
+        expect(response.status()).toEqual(statusCode)
+        const responseJSON = await response.json()
+
+        return responseJSON
     }
 }
