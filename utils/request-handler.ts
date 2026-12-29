@@ -4,10 +4,10 @@ import { test } from "@playwright/test"
 
 export class RequestHandler {
 
-    // private request: APIRequestContext
+    private request: APIRequestContext
     // private logger: APILogger
     private baseUrl: string | undefined
-    private defaultBaseUrl: string = 'https://conduit-api.bondaracademy.com/api'
+    private defaultBaseUrl: string
     private apiPath: string = ''
     private queryParams: object = {}
     private apiHeaders: object = {}
@@ -16,8 +16,9 @@ export class RequestHandler {
     // private clearAuthFlag: boolean | undefined
 
 
-    constructor() {
-
+    constructor(request: APIRequestContext, apiBaseUrl: string ) {
+        this.request = request
+        this.defaultBaseUrl = apiBaseUrl
     }
 
 
