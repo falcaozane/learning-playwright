@@ -2,7 +2,7 @@ import {test} from '../utils/fixtures';
 
 test('first test', async ({ api }) => {
     api
-    .url('https://conduit-api.bondaracademy.com/api')
+    // .url('https://conduit-api.bondaracademy.com/api')
     .path('/articles')
     .params({
         limit: 10,
@@ -14,7 +14,6 @@ test('first test', async ({ api }) => {
     .body({
 
     })
-
     
 
 })
