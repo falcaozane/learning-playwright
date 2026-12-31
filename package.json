@@ -1,27 +1,18 @@
 {
-  "name": "learning-playwright",
-  "version": "1.0.0",
-  "description": "me learning playwright for capg 😒😭",
-  "main": "index.js",
-  "scripts": {},
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/falcaozane/learning-playwright.git"
+  "name": "api-automation-mvp",
+  "private": true,
+  "workspaces": [
+    "packages/api-test-core"
+  ],
+  "scripts": {
+    "typecheck": "tsc -b tsconfig.base.json packages/api-test-core/tsconfig.json",
+    "test:smoke": "node --import tsx packages/api-test-core/src/cli/run-poc.ts --env vercel --suite smoke",
+    "test:contract": "node --import tsx packages/api-test-core/src/cli/run-poc.ts --env vercel --suite contract",
+    "test:regression": "node --import tsx packages/api-test-core/src/cli/run-poc.ts --env vercel --suite regression",
+    "test:all": "node --import tsx packages/api-test-core/src/cli/run-poc.ts --env vercel --suite all"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
-  "bugs": {
-    "url": "https://github.com/falcaozane/learning-playwright/issues"
-  },
-  "homepage": "https://github.com/falcaozane/learning-playwright#readme",
   "devDependencies": {
-    "@playwright/test": "^1.66.1",
-    "@types/node": "^26.6.12"
-  },
-  "dependencies": {
-    "dotenv": "^18.0.10",
-    "postman-collection": "^5.3.1"
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
   }
 }

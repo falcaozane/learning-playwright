@@ -1,12 +1,15 @@
-
-# Playwright
 node_modules/
+dist/
 /test-results/
 /playwright-report/
 /blob-report/
+/reports/
 /playwright/.cache/
 /playwright/.auth/
 .env
-postman-integration/.env
-postman-integration/exports/
-
+.env.local
+*.log
+.DS_Store
+*.tsbuildinfo
+packages/**/*.js
+packages/**/*.js.map
